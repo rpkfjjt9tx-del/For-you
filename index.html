@@ -5,65 +5,65 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hamrah ❤️ Abbas</title>
     <style>
-        body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #ffe5ec; color: #ff4d6d; text-align: center; overflow: hidden; height: 100vh; display: flex; align-items: center; justify-content: center; }
-        .page { display: none; padding: 25px; width: 90%; max-width: 400px; background: white; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 4px solid #ff4d6d; animation: fadeIn 0.8s; position: relative; }
-        #page1 { display: block; }
-        h2 { font-size: 20px; line-height: 1.4; }
-        input, textarea { padding: 12px; border-radius: 15px; border: 2px solid #ff4d6d; margin: 15px 0; width: 85%; text-align: center; font-size: 16px; outline: none; font-family: inherit; }
-        textarea { height: 80px; resize: none; }
-        button { background: #ff4d6d; color: white; padding: 12px 30px; border: none; border-radius: 20px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        :root { --pink: #ff4d6d; --bg: #ffe5ec; }
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--pink); text-align: center; min-height: 100vh; overflow-x: hidden; }
+        
+        #lock-screen { position: fixed; inset: 0; background: radial-gradient(circle, #ff758f, #800f2f); z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; }
+        input, textarea { padding: 12px; border-radius: 20px; border: 2px solid var(--pink); margin: 10px; text-align: center; font-size: 16px; width: 250px; outline: none; }
+        
+        #page-content { display: none; padding: 20px; animation: fadeIn 1s; }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; max-width: 400px; margin: 20px auto; }
+        .memory-card { background: white; border-radius: 15px; padding: 10px; border: 2px solid var(--pink); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .memory-card img { width: 100%; border-radius: 10px; height: 160px; object-fit: cover; }
+        
+        .page { display: none; padding: 30px; animation: fadeIn 0.8s; height: 80vh; flex-direction: column; justify-content: center; align-items: center; }
+        
+        button { background: var(--pink); color: white; padding: 14px 28px; border: none; border-radius: 30px; font-weight: bold; cursor: pointer; transition: 0.3s; margin: 10px; font-size: 16px; }
         button:hover { transform: scale(1.05); background: #c9184a; }
-        .error { color: #800f2f; font-weight: bold; margin-top: 10px; display: none; font-size: 14px; }
-        #heart-anim { font-size: 50px; display: none; margin-top: 10px; animation: break 0.5s; }
-        @keyframes break { 0% { transform: scale(1); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         #player-wrapper { position: absolute; top: -1000px; visibility: hidden; }
-        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
-        #noBtn { position: absolute; transition: 0.1s; z-index: 10; }
     </style>
 </head>
 <body>
 
     <div id="player-wrapper"><div id="player"></div></div>
 
-    <div class="page" id="page1">
-        <h2 style="font-size: 40px; margin: 0;">💖</h2>
-        <h2>When did we first meet?</h2>
-        <p style="font-size: 12px;">(Hint: DD.MM.YYYY)</p>
-        <input type="text" id="ans1" placeholder="Type the date...">
-        <button onclick="check1()">Next Page ➡️</button>
-        <p class="error" id="err1">Try again babyy... 🤫</p>
+    <div id="lock-screen">
+        <h1 style="font-size: 50px; margin: 0;">🔒❤️</h1>
+        <h2>Hamrah ❤️ Abbas</h2>
+        <p>Enter our special date (DD.MM.YYYY)</p>
+        <input type="text" id="passInput" placeholder="18.05.2023">
+        <button onclick="checkPass()">Unlock My Heart</button>
     </div>
 
-    <div class="page" id="page2">
-        <h2>Our first intimacy date?</h2>
-        <p style="font-size: 12px;">(I know you remember this...)</p>
-        <input type="text" id="ans2" placeholder="DD.MM.YYYY">
-        <button onclick="check2()">Continue ❤️</button>
-        <p class="error" id="err2">Wrong! 💔</p>
-        <div id="heart-anim">💔</div>
+    <div id="page-content">
+        <h1>Our Memories 📸</h1>
+        <button id="music-btn" onclick="playMusic()">🎵 Play Our Song ❤️</button>
+        <div class="grid">
+            <div class="memory-card"><img src="1.PNG" alt="1"><p>The Beginning ❤️</p></div>
+            <div class="memory-card"><img src="2.PNG" alt="2"><p>Beautiful Us ✨</p></div>
+            <div class="memory-card"><img src="3.PNG" alt="3"><p>My Favorite 🥰</p></div>
+            <div class="memory-card"><img src="4.JPG" alt="4"><p>Forever Home 🫂</p></div>
+        </div>
+        <button onclick="startQuestions()" style="width: 80%;">Let's Play a Game ➡️</button>
     </div>
 
-    <div class="page" id="page3">
-        <h2>What is my favorite thing in the world? 🍫</h2>
-        <input type="text" id="ans3" placeholder="Hint: Kids love it!">
-        <button onclick="check3()">Next ✨</button>
-        <p class="error" id="err3">Really? Try again babyy 🙄</p>
-    </div>
-
-    <div class="page" id="page4">
-        <h2>Is there something you want to say to me? 💌</h2>
-        <p style="font-size: 13px;">Type your heart out, Abbas...</p>
-        <textarea id="abbasMessage" placeholder="Write something sweet..."></textarea>
+    <div class="page" id="q-page">
+        <h2 id="question-text"></h2>
+        <div id="input-area"><input type="text" id="ansInput"></div>
+        <div id="msg-area" style="display: none;"><textarea id="abbasMsg" placeholder="Type here, Abbas..."></textarea></div>
         <br>
-        <button onclick="check4()">Send to my heart ❤️</button>
+        <button onclick="handleAnswer()">Next ❤️</button>
+        <p id="error-msg" style="color: darkred; display: none; font-weight: bold;">Wrong! Try again babyy... 💔</p>
     </div>
 
-    <div class="page" id="page5">
-        <h1 style="color: #ff4d6d; margin-bottom: 5px;">Abbas... ❤️</h1>
-        <p style="font-size: 18px; font-weight: bold;">Will you be mine forever and ever?</p>
-        <div style="margin-top: 50px; position: relative; height: 120px;">
-            <button onclick="celebrate()" style="font-size: 18px; padding: 15px 40px;">YES! 💍💖</button>
-            <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()" style="padding: 10px 20px; background: #999;">NO 😭</button>
+    <div class="page" id="final-page">
+        <h1 id="proposal-title">Abbas... 💍</h1>
+        <p id="proposal-text" style="font-size: 20px; font-weight: bold;">Will you be mine forever?</p>
+        <div id="btn-container">
+            <button onclick="celebrate()">YES! ❤️</button>
+            <button id="noBtn" onclick="sayNo()">NO 😭</button>
         </div>
     </div>
 
@@ -73,73 +73,68 @@
         let player;
         function onYouTubeIframeAPIReady() {
             player = new YT.Player('player', {
-                height: '0', width: '0',
-                videoId: 'dEIMJeBPccU', 
-                playerVars: { 'autoplay': 1, 'controls': 0, 'loop': 1, 'playlist': 'dEIMJeBPccU' },
-                events: { 'onReady': (e) => e.target.playVideo() }
+                height: '0', width: '0', videoId: 'dEIMJeBPccU',
+                playerVars: { 'autoplay': 0, 'controls': 0, 'loop': 1, 'playlist': 'dEIMJeBPccU' }
             });
         }
 
-        function check1() {
-            if(document.getElementById("ans1").value === "23.07.2023") {
-                showPage(2);
-            } else { document.getElementById("err1").style.display = "block"; }
+        function playMusic() { if(player && player.playVideo) { player.playVideo(); document.getElementById("music-btn").innerText = "🎶 Playing... ❤️"; } }
+
+        function checkPass() {
+            if(document.getElementById("passInput").value === "18.05.2023") {
+                document.getElementById("lock-screen").style.display = "none";
+                document.getElementById("page-content").style.display = "block";
+            } else { alert("Wrong date babyy! 🤫"); }
         }
 
-        function check2() {
-            if(document.getElementById("ans2").value === "10.03.2025") {
-                showPage(3);
-            } else {
-                document.getElementById("err2").style.display = "block";
-                document.getElementById("heart-anim").style.display = "block";
-                setTimeout(() => { document.getElementById("heart-anim").style.display = "none"; }, 2000);
+        let currentQ = 0;
+        const questions = [
+            { q: "When did we first meet? (DD.MM.YYYY)", a: "23.07.2023" },
+            { q: "Our first intimacy date? (DD.MM.YYYY)", a: "10.03.2025" },
+            { q: "What is my favorite thing? 🍫", a: "kinder joy" },
+            { q: "Is there something you want to say to me? 💌", a: "type" }
+        ];
+
+        function startQuestions() {
+            document.getElementById("page-content").style.display = "none";
+            document.getElementById("q-page").style.display = "flex";
+            updateQuestion();
+        }
+
+        function updateQuestion() {
+            document.getElementById("question-text").innerText = questions[currentQ].q;
+            if(currentQ === 3) {
+                document.getElementById("input-area").style.display = "none";
+                document.getElementById("msg-area").style.display = "block";
             }
         }
 
-        function check3() {
-            let val = document.getElementById("ans3").value.toLowerCase().trim();
-            if(val === "kinder joy") {
-                showPage(4);
-            } else { document.getElementById("err3").style.display = "block"; }
-        }
-
-        function check4() {
-            let msg = document.getElementById("abbasMessage").value;
-            if(msg.length < 2) {
-                alert("Say something sweet, babyy! ❤️");
-            } else {
-                showPage(5);
+        function handleAnswer() {
+            let val = document.getElementById("ansInput").value.toLowerCase().trim();
+            if(currentQ === 3) {
+                if(document.getElementById("abbasMsg").value.length > 2) { showFinal(); }
+                else { alert("Say something sweet! ❤️"); }
+                return;
             }
+            if(val === questions[currentQ].a) { currentQ++; updateQuestion(); }
+            else { document.getElementById("error-msg").style.display = "block"; }
         }
 
-        function showPage(num) {
-            document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
-            document.getElementById('page' + num).style.display = 'block';
+        function showFinal() {
+            document.getElementById("q-page").style.display = "none";
+            document.getElementById("final-page").style.display = "flex";
         }
 
-        function moveNo() {
-            let btn = document.getElementById("noBtn");
-            let x = Math.random() * (window.innerWidth - 120);
-            let y = Math.random() * (window.innerHeight - 100);
-            btn.style.left = x + "px";
-            btn.style.top = y + "px";
+        // The Savadippan Logic
+        function sayNo() {
+            document.getElementById("proposal-title").innerText = "சாவடிப்பேன்! 😡❤️";
+            document.getElementById("proposal-text").innerText = "என்றைக்குமே உனக்கு நான் தான்!";
+            document.getElementById("noBtn").style.display = "none";
         }
 
         function celebrate() {
-            document.getElementById("page5").innerHTML = "<h1 style='font-size: 40px;'>💍❤️</h1><h1>YES!</h1><p style='font-size: 20px;'>I Love You Forever, Abbas! <br> You are mine!</p>";
-            var duration = 15 * 1000;
-            var animationEnd = Date.now() + duration;
-            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
-
-            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
-
-            var interval = setInterval(function() {
-                var timeLeft = animationEnd - Date.now();
-                if (timeLeft <= 0) return clearInterval(interval);
-                var particleCount = 50 * (timeLeft / duration);
-                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
-                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
-            }, 250);
+            document.getElementById("final-page").innerHTML = "<h1>💍❤️</h1><h1>YES! Forever!</h1><p>I Love You, Abbas!</p>";
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
         }
     </script>
 </body>
